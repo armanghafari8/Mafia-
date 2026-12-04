@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1a17">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>گرداننده مافیا</title>
+<style>
+:root{--bg:#f3efe9;--card:#fffdf9;--ink:#1d1a17;--mute:#7a726a;--line:#ddd5ca;--btn:#1d1a17;--btnt:#fffdf9;--ok:#1f6b5a;--bad:#a3202e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110f;--card:#211b18;--ink:#f1e9df;--mute:#a09488;--line:#3a312b;--btn:#f1e9df;--btnt:#15110f;--ok:#4fbfa5;--bad:#e0566a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 14px}h2{font-size:16px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px}
+button.p{background:var(--btn);color:var(--btnt);border-color:var(--btn);width:100%;padding:12px;font-size:16px}
+button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+button:disabled{opacity:.4}
+input,textarea{font:inherit;width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;align-items:center;gap:8px}.g{flex:1;min-width:0}.wrap{display:flex;flex-wrap:wrap;gap:6px}
+.m,small{color:var(--mute);font-size:13px}
+.x{color:var(--bad);border:0;background:none;padding:4px 8px}
+.hdr{display:flex;justify-content:space-between;align-items:center}
+.cnt{display:flex;align-items:center;gap:6px}.cnt button{width:36px;padding:4px}.cnt b{min-width:22px;text-align:center}
+.av{width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:150px;height:150px;font-size:80px;border-radius:24px}
+.reveal{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.reveal .name{font-size:24px;font-weight:bold}.reveal .rn{font-size:32px;font-weight:bold}
+.pl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #8884}.pl:last-child{border:0}
+.pl.dead .av,.pl.dead .g{opacity:.4}.pl.dead b{text-decoration:line-through}
+.pl.spk{background:#1f6b5a22;border-radius:10px;padding-inline:6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tm{font-size:54px;font-weight:bold;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.tm.low{color:var(--bad)}
+.emo{width:64px;text-align:center;font-size:20px;padding:6px}
+.grp{border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.grp h3{margin:0;font-size:15px}
+.gcit{background:#fff;color:#1d1a17;border:1px solid #ddd5ca}
+.gmaf{background:#a3202e;color:#fff}
+.gind{background:#e9dfc6;color:#1d1a17}
+.grp .hdr{margin-bottom:4px}
+.grp button{background:#fffdf9;color:#1d1a17;border:1px solid #ddd5ca}
+.grp button.on{background:#1d1a17;color:#fffdf9;border-color:#1d1a17}
+.gmaf small{color:#ffd9dd}.gcit small,.gind small{color:#7a726a}
+.grp .x{background:none;border:0}
+.gmaf .x{color:#fff}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var SL={mafia:"مافیا",citizen:"شهروند",indep:"مستقل"},ORD=["citizen","mafia","indep"],ST={citizen:"شهروندها",mafia:"مافیاها",indep:"مستقل‌ها"},SEEDV=9;
+function B(id,n,s,e,d){return{id:id,n:n,s:s,e:e,d:d,img:""}}
+var SEEDB=[
+B("c1","شهروند ساده","citizen","🏠","قابلیت ویژه ندارد؛ با دقت و رأی روز به شهر کمک می‌کند."),
+B("c2","دکتر واتسون","citizen","🩺","هر شب یک نفر را نجات می‌دهد؛ نجات خودش فقط یک بار."),
+B("c3","کارآگاه","citizen","🕵️","هر شب هویت یک نفر را از گرداننده استعلام می‌گیرد."),
+B("c4","رویین‌تن","citizen","🛡️","یک بار از شلیک مافیا جان سالم به در می‌برد."),
+B("c5","تک‌تیرانداز","citizen","🎯","یک بار شلیک می‌کند؛ شلیک اشتباه به خودش برمی‌گردد."),
+B("c6","شهردار","citizen","🎖️","در رأی‌گیری می‌تواند اعدام را لغو کند."),
+B("m1","پدرخوانده","mafia","🎩","رئیس مافیا؛ شلیک نهایی با اوست. استعلام کارآگاه برایش شهروند است."),
+B("m2","دکتر لکتر","mafia","🧪","هر شب یک نفر را نجات می‌دهد؛ نجات خودش فقط یک بار."),
+B("m3","مافیا ساده","mafia","🔫","با تیم مافیا بیدار می‌شود و در انتخاب هدف رأی می‌دهد."),
+B("m4","ناتو","mafia","🔍","هر شب نقش یک نفر را حدس می‌زند؛ اگر درست باشد از بازی خارج می‌شود."),
+B("i1","جوکر","indep","🃏","مستقل است و هدف خودش را دارد."),
+B("d1","رئیس مافیا","mafia","👑","شات شب را تعیین می‌کند. استعلام او برای کارآگاه منفی است و تیر تک‌تیرانداز روی او اثری ندارد."),
+B("d2","تردست","mafia","🎭","در شب نتیجه استعلام فرد انتخاب‌شده را معکوس می‌کند. نمی‌تواند در دو شب متوالی یک نفر را انتخاب کند. در نیم‌روز نیز می‌تواند به فردی غیر از خودش امان‌نامه بدهد تا هدف دادستان خنثی شود."),
+B("d3","نابودگر","mafia","💣","هر شب نقش یک شهروند را حدس می‌زند؛ اگر حدس درست باشد و نابودگر روز بعد خارج شود، آن شهروند نیز همراه او خارج می‌شود. شهروند ساده هم می‌تواند هدف باشد."),
+B("d4","پناه‌بان","citizen","🕊️","فقط یک بار در بازی، پیش از تیم مافیا فردی را انتخاب می‌کند. گرداننده با لمس دست او پیشنهاد پناه را می‌رساند. پذیرش پناه، قابلیت همان شب فرد را می‌گیرد و او را از شات مافیا و تک‌تیرانداز محافظت می‌کند."),
+B("d5","کارآگاه (دادستان)","citizen","🕵️","هر شب استعلام یک نفر را می‌گیرد. رئیس مافیا استعلام منفی دارد و تردست می‌تواند نتیجه استعلام را معکوس کند."),
+B("d6","دکتر","citizen","🩺","هر شب یک نفر را نجات می‌دهد و در طول بازی حداکثر دو بار می‌تواند خودش را نجات بدهد."),
+B("d7","تک‌تیرانداز (دادستان)","citizen","🎯","در کل بازی یک تیر دارد و فایربک ندارد. تیر او روی رئیس مافیا اثری ندارد؛ نجات دکتر یا پناه پذیرفته‌شده نیز شات را بی‌اثر می‌کند."),
+B("d8","دادستان","citizen","⚖️","در پایان روز اول، پیش از رأی‌گیری و در فاز نیم‌روز هدفش را انتخاب می‌کند. هدف حتی بدون آرای لازم به دفاع می‌رود؛ امان‌نامه تردست می‌تواند این اثر را خنثی کند.")];
+SEEDB.push(B("b1","گادفادر","mafia","🎩",""),B("b2","شیاد","mafia","🦊",""),B("b3","محقق","citizen","🔬",""),B("b4","بازپرس","citizen","🗂️",""));
+SEEDB.push(B("h1","قهرمان","citizen","🦸","هر شب قبل از مافیا سایه بیدار می‌شود و از توانایی شهروند نقش‌دار در مقابل اکت سایه محافظت می‌کند. قهرمان در کل بازی یک زره دارد که یک شب در مقابل شات مافیا در امان است و در شات شب مافیا فقط زره‌اش را از دست می‌دهد. از دست دادن زره را هیچ‌وقت متوجه نمی‌شود."),
+B("h2","معمار","citizen","🏛️","یک بار در کل بازی در شب، کارت معمار را جلوی یک بازیکن می‌گذارد. فردا بعد از پایان نوبت صحبت او، گرداننده اعلام می‌کند کارت معمار دارد و او باید یک نفر دیگر را برای چالش دوئل انتخاب کند. هر دو دو نوبت ۳۰ ثانیه‌ای دفاع می‌کنند و در پایان بین دو نفر رأی‌گیری مرگ انجام می‌شود. شروع رأی‌گیری از کدام بازیکن باشد را معمار در شب تعیین می‌کند. ساید کسی که با کارت معمار خارج می‌شود خوانده می‌شود."),
+B("h3","انتقام‌جو","citizen","🗡️","هر شب آخرین نفر بیدار می‌شود و از گرداننده لایک یا دیسلایک می‌گیرد. دیسلایک یعنی تیر مافیا به او نخورده یا دکتر نجاتش داده. لایک یعنی مافیا شاتش کرده و می‌تواند انتقام بگیرد: اگر به شهروند یا رئیس مافیا تیر بزند فقط خودش خارج می‌شود؛ اگر به سایه و هانیبال بزند هر دو در شب خارج می‌شوند."),
+B("h4","اسنایپر الیت","citizen","🎯","یک شب در کل بازی می‌تواند به یک بازیکن تیر بزند. اگر مافیا باشد در شب کشته می‌شود؛ اگر شهروند را اشتباه بزند خودش خارج می‌شود؛ اگر رئیس مافیا را بزند هر دو می‌مانند و کسی کشته نمی‌شود. اگر شب اول تیر بزند، نتیجه ابتدای روز سوم اعلام می‌شود و در روز دوم هیچ‌کدام خارج نمی‌شوند. از شب‌های بعد، نتیجه فردای همان شب اعلام می‌شود."),
+B("h5","هانیبال","mafia","🍷","در شب معارفه به هر بازیکنی که انتخاب کند درخواست خرید برای انتخاب رئیس مافیا می‌دهد و او می‌تواند بپذیرد یا رد کند. هر شب همراه رئیس مافیا بیدار می‌شود و یک بازیکن را انتخاب می‌کند: اگر شهروند ساده باشد و فردای روز هانیبال خارج شود، او هم خارج می‌شود و وصیتی نمی‌تواند بکند. اگر شهروند نقش‌دار انتخاب کند و هانیبال در روز خارج شود، فقط خودش خارج می‌شود و اکتش اعلام نمی‌شود."),
+B("h6","سایه","mafia","🌑","هر شب قبل از تیم مافیا بیدار می‌شود و روی یک شهروند سایه می‌اندازد. اگر آن بازیکن نقش‌دار باشد و آن شب اکت بزند، اکت به خودش برمی‌گردد. روی بازیکنی که محافظت قهرمان را دارد نمی‌تواند سایه بیندازد. سایه و تیر شب را همراه رئیس نمی‌تواند با هم بزند؛ این اکت یک شب در میان مجاز است."));
+SEEDB.push(B("g1","گروگان‌گیر","mafia","🪢",""),B("n1","نگهبان","citizen","🛑",""),B("t1","تفنگدار","citizen","🔫",""),B("k1","تکاور","citizen","🪖",""));
+SEEDB.push(B("p1","دن مافیا","mafia","🕴️","استعلام او منفی است. با استفاده از «رأی خیانت» می‌تواند رأی تارگت یکی از نماینده‌ها را یکی کم یا یکی بیشتر کند. اگر خودش نماینده شود روی خودش نمی‌تواند."),B("p2","یاغی","mafia","🐺","رتبه دو مافیا است و هر زمان رئیس مافیا یا هکر از بازی خارج شود تبدیل به ترور می‌شود. هر زمان بخواهد، تا قبل از رأی‌گیری، به‌جز محافظ و کسی که محافظ از او حفاظت کرده، می‌تواند هر کسی را با خود به بیرون ببرد؛ سپس شب می‌شود."),B("p3","هکر","mafia","💻","هر شب می‌تواند توانایی یک نفر را به مقصد نرساند؛ مثلاً می‌گوید این شخص دکتر است و او نمی‌تواند نجات دهد."),B("p4","راهنما","citizen","🧭","یک نفر را انتخاب می‌کند. اگر آن شخص شهروند باشد، گرداننده او را بیدار می‌کند و مثل کارآگاه استعلام می‌گیرد. اگر مافیا باشد، گرداننده او را بیدار می‌کند و او راهنما را می‌شناسد. دو شب پشت‌سرهم نمی‌تواند یک نفر را انتخاب کند."),B("p5","مین‌گذار","citizen","🧨","در طول بازی یک بار یک نفر را انتخاب می‌کند و برای محافظت از او جلوی در خانه‌اش مین می‌گذارد. اگر تیم مافیا آن شخص را شات کند، مین فعال می‌شود و (در صورت خنثی نشدن بمب توسط مافیا) یک مافیا هم همراه او از بازی خارج می‌شود. تبصره: در شبی که مین فعال می‌شود، در انتهای همان شب گرداننده فعال‌سازی مین را اعلام می‌کند و تیم مافیا بیدار می‌شود و به دستور رئیس مافیا، فدایی تیم مافیا انتخاب می‌شود و او همراه شات شب از بازی خارج می‌شود. (تصمیم‌گیرنده می‌تواند خودش را هم به‌عنوان فدایی انتخاب کند.)"),B("p6","وکیل","citizen","💼","یک بار در کل بازی می‌تواند وکالت یک نفر را بر عهده بگیرد. در شب بیدار می‌شود و یک نفر را انتخاب می‌کند. آن شخص فردای آن روز حتی اگر تعداد رأی لازم را داشته باشد وارد دفاعیه نمی‌شود. بعد از رأی‌گیری، اگر شخصی که وکالتش گرفته شده بوده در رأی‌گیری باشد، گرداننده اعلام می‌کند و او از دفاعیه خارج می‌شود."),B("p7","محافظ","citizen","💂","در شب می‌تواند از یک نفر در مقابل ترور محافظت کند و آن شخص فردا در مقابل ترور زره دارد. خودش هم در مقابل ترور ایمن است."));
+var SEEDS=[{id:"s1",name:"بازپرس",roles:["b3","c3","c4","d6","b4","c5","c1","b1","b2","m4","m3"],od:{d6:"هر شب یک نفر را نجات می‌دهد. یک حق سیو دارد."},
+counts:{"10":{b3:1,c3:1,c4:1,d6:1,b4:1,c1:2,b1:1,b2:1,m4:1},"11":{b3:1,c3:1,c4:1,d6:1,b4:1,c1:3,b1:1,b2:1,m4:1},"12":{b3:1,c3:1,c4:1,d6:1,b4:1,c5:1,c1:2,b1:1,b2:1,m4:1,m3:1},"13":{b3:1,c3:1,c4:1,d6:1,b4:1,c5:1,c1:3,b1:1,b2:1,m4:1,m3:1}}},
+{id:"s2",name:"دادستان",roles:["d8","d4","d5","d6","d7","c1","d1","d2","d3"],counts:{"10":{d8:1,d4:1,d5:1,d6:1,d7:1,c1:2,d1:1,d2:1,d3:1}}},
+{id:"s3",name:"هانیبال",roles:["h1","d6","c3","h2","h3","h4","c1","h5","h6","d1"],od:{d6:"هر شب یک بازیکن را در مقابل تیر مافیا محافظت می‌کند. اگر یک شب کسی را سیو نکند، شب بعد می‌تواند دو نفر را سیو کند.",c3:"هر شب استعلام مافیایی‌بودن یک بازیکن را از گرداننده می‌گیرد. استعلام رئیس مافیا منفی است. اگر اکت سایه روی او باشد، استعلام هر کسی (حتی مافیاها) منفی است.",c1:"در طول شب اگر توسط هانیبال انتخاب شود و هانیبال خارج شود، او هم از بازی خارج می‌شود.",d1:"هر شب بعد از سایه همراه تیم بیدار می‌شود و دستور شات تیم مافیا را می‌دهد. استعلامش برای کارآگاه منفی است و یک شب به جای تیر شب می‌تواند از نانویی (حدس نقش شهروند) استفاده کند."},counts:{"10":{h1:1,d6:1,c3:1,h2:1,h3:1,h4:1,c1:1,h5:1,h6:1,d1:1}}},
+{id:"s4",name:"تکاور",roles:["c1","d6","n1","t1","c3","k1","d1","m4","m3","g1"],od:{g1:"گروگان‌گیر که یارهایش را می‌شناسد ولی به تنهایی کارش را انجام می‌دهد؛ هر شب یکی از شهروندها را گروگان می‌گیرد. در صورتی که آن شهروند نقش‌دار باشد، نمی‌تواند آن شب از توانایی‌اش استفاده کند.",n1:"نقش مقابل گروگان‌گیر است؛ اولین نفر قبل از گروه مافیا بیدار می‌شود و از نقش یک یا دو نفر در برابر گروگان‌گیر نگهبانی می‌کند و اجازه نمی‌دهد نقش این افراد گروگرفته شود. اگر گروگان‌گیر را انتخاب کند، آن شب گروگان‌گیر توانایی نخواهد داشت. اگر تعداد بازیکنان ۸ و بیشتر باشد می‌تواند دو نفر را نگهبانی دهد. اگر در شب کشته شود زره‌ای ندارد؛ اگر در روز کشته شود با اعلام راوی توانایی خود را از دست می‌دهد ولی از بازی بیرون نمی‌رود.",t1:"هر شب بیدار می‌شود و می‌تواند حداکثر دو تفنگ به افراد داخل بازی بدهد. افرادی که در شب تفنگ دریافت کرده‌اند از نوع تفنگی که گرفته‌اند خبر ندارند (تفنگ مشقی و تفنگ جنگی) و فقط در طول روز بعدی حق شلیک دارند. در نهایت فشنگ مشقی دارد و یک فشنگ جنگی. نمی‌تواند فشنگ جنگی به خودش بدهد ولی مشقی ایرادی ندارد.",k1:"شهروندی است که زمانی که مورد حمله گروه مافیا قرار می‌گیرد حق تک‌تیراندازی دارد. فقط زمانی مجاز به شلیک است که توسط مافیا کشته شده باشد. اگر رئیس مافیا را بزند هیچ‌کس بیرون نمی‌رود و اگر مافیا بزند آن مافیا از بازی بیرون می‌رود. می‌تواند به امید این‌که دکتر او را نجات داده باشد شلیک نکند، چون اگر اشتباه شلیک کند و دکتر هم او را نجات داده باشد بیرون می‌رود.",d6:"بعد از شلیک مافیا در سه شب اول می‌تواند دو نفر را نجات دهد و در شب‌های بعدی فقط یک نفر را زنده نگه می‌دارد (سیو کردن). دکتر جان خودش را دو مرتبه می‌تواند نجات دهد. تا زمانی که تعداد بازیکنان ۸ و بیشتر باشد می‌تواند دو نفر را نجات دهد.",c3:"در شب یک‌بار می‌تواند استعلام مافیایی‌بودن یک بازیکن را از راوی بازی بگیرد. استعلام برای رئیس مافیا منفی است.",d1:"مسئولیت هدایت تیم را دارد؛ در نهایت رئیس مافیا تصمیم می‌گیرد در شب به چه کسی شلیک کند و کدام یک از اشخاص تیم شهروندان کشته شوند. استعلام رئیس مافیا برای کارآگاه منفی است.",m4:"ناتو یا همان شاه‌کش گروه مافیا در طول بازی یک‌بار می‌تواند از توانایی ناتویی خود استفاده کند و سعی کند نقش یک شهروند نقش‌دار را حدس بزند. در صورت درست بودن حدسش آن شهروند تحت هر شرایطی از مسابقه خارج می‌شود.",m3:"به رئیس مافیا در شب مشورت درست می‌دهد تا بهترین هدف را بزنند و در روز جوری وانمود کنند که شهروندان مافیا هستند تا با رأی اکثریت از بازی حذف شوند.",c1:"کمک به هم‌تیمی‌های خود در تشخیص مافیا به درستی است و رأی دادن با زرنگی به اعضای مافیاست. او در شب نقش خاصی را ایفا نمی‌کند و بیشتر به روند بازی و تیم شهروندی در پیروز شدن است."},counts:{}},
+{id:"s5",name:"نماینده",roles:["c1","d6","p4","p5","p6","p7","p1","p2","p3"],od:{d6:"هر شب یک نفر را نجات می‌دهد؛ در کل بازی دو بار می‌تواند خودش را نجات دهد."},counts:{"10":{c1:2,d6:1,p4:1,p5:1,p6:1,p7:1,p1:1,p2:1,p3:1}}}];
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function mig(s,bank){
+ var ids=s.roles.map(function(r){var f=bank.filter(function(b){return b.n===r.n})[0];
+  if(!f){f={id:"r"+Math.random().toString(36).slice(2,8),n:r.n,s:r.s,e:r.e,d:r.d,img:r.img||""};bank.push(f)}else if(r.img&&!f.img)f.img=r.img;return f.id}),cs={};
+ Object.keys(s.counts).forEach(function(n){cs[n]={};s.roles.forEach(function(r,i){if(s.counts[n][i])cs[n][ids[i]]=s.counts[n][i]})});
+ return{id:s.id,name:s.name,roles:ids,counts:cs}}
+function load(){
+ try{var v=JSON.parse(localStorage.getItem("mafia_v3"));if(v&&v.bank){
+  if((v.seedv||0)<8){v.sc.forEach(function(x){if(x.id==="s4"&&x.name==="تفنگدار")x.name="تکاور"})}
+  if((v.seedv||0)<6){v.bank.forEach(function(r){if(r.id==="h1"&&r.d.indexOf("شب قبل از مافیا")===0)r.d=SEEDB.filter(function(b){return b.id==="h1"})[0].d})}
+  if((v.seedv||0)<5){v.sc=v.sc.map(function(x){return x.id==="s1"?clone(SEEDS[0]):x})}
+  if((v.seedv||0)<SEEDV){SEEDB.forEach(function(b){if(!v.bank.some(function(x){return x.id===b.id}))v.bank.push(clone(b))});SEEDS.forEach(function(s){var ex=v.sc.filter(function(x){return x.id===s.id})[0];if(!ex)v.sc.push(clone(s));else Object.keys(s.counts).forEach(function(n){if(!ex.counts[n])ex.counts[n]=clone(s.counts[n])})});v.seedv=SEEDV}
+  return v}}catch(e){}
+ var bank=clone(SEEDB),sc=[];
+ try{var o=JSON.parse(localStorage.getItem("mafia_scen_v2"));if(o&&o.length)sc=o.map(function(s){return mig(s,bank)})}catch(e){}
+ var o={bank:bank,sc:sc,seedv:SEEDV};
+ SEEDS.forEach(function(s){var ex=o.sc.filter(function(x){return x.id===s.id})[0];if(!ex)o.sc.push(clone(s));else if(s.id==="s1")o.sc[o.sc.indexOf(ex)]=clone(s)});
+ try{localStorage.setItem("mafia_v3",JSON.stringify(o))}catch(e){}
+ return o}
+var DB=load();
+function save(){try{localStorage.setItem("mafia_v3",JSON.stringify(DB))}catch(e){alert("حافظه دستگاه پر است؛ از عکس‌های کمتری استفاده کن.")}}
+var V="home",LV="",D=null,DI=-1,EN="",RE=null,REI=-1,CUR=null,CN="",NAMES=[],DEAL=[],IDX=0,SHOWN=false,DEAD={},SPK=-1,PH={d:1,n:false},HR=false;
+var TM={dur:60,left:60,run:false,t:null};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rl(id){return DB.bank.filter(function(r){return r.id===id})[0]}
+function ns(s){return Object.keys(s.counts).map(Number).sort(function(a,b){return a-b})}
+function sum(o){var t=0;for(var k in o)t+=o[k]||0;return t}
+function av(r,big){return "<div class='av"+(big?" big":"")+"'>"+(r.img?"<img src='"+r.img+"' alt=''>":esc(r.e||"👤"))+"</div>"}
+function grp(s,inner,extra){return "<div class='grp g"+s.slice(0,3)+"'><div class='hdr'><h3>"+ST[s]+"</h3>"+(extra||"")+"</div>"+inner+"</div>"}
+function go(v){if(v!=="mod")tmReset(false);V=v;render()}
+function render(){var y=window.scrollY,ch=LV!==V;document.getElementById("app").innerHTML=({home:home,bank:bankV,role:roleV,edit:edit,pick:pickV,names:names,deal:deal,mod:mod})[V]();LV=V;window.scrollTo(0,ch?0:y)}
+
+function home(){
+ var h="<h1>گرداننده مافیا</h1><div class='row' style='margin-bottom:6px'><button class='p g' onclick='newS()'>سناریوی جدید</button><button class='g' style='padding:12px' onclick='go(\"bank\")'>بانک نقش‌ها</button></div><h2>سناریوها</h2>";
+ if(!DB.sc.length)h+="<div class='card m'>سناریویی نیست. یکی بساز.</div>";
+ DB.sc.forEach(function(s,i){
+  h+="<div class='card'><div class='hdr'><b>"+esc(s.name)+"</b><button onclick='editS("+i+")'>ویرایش</button></div><div class='m' style='margin:4px 0 8px'>برای شروع، تعداد بازیکن را بزن:</div><div class='wrap'>"+
+  ns(s).map(function(n){return "<button class='on' onclick='pick("+i+","+n+")'>"+n+" نفره</button>"}).join("")+"<button onclick='addN("+i+")'>+ تعداد جدید</button></div></div>"});
+ return h;
+}
+/* بانک نقش‌ها */
+function bankV(){
+ var h="<div class='hdr'><h1>بانک نقش‌ها</h1><button onclick='go(\"home\")'>بازگشت</button></div>";
+ ORD.forEach(function(s){var rows="";
+  DB.bank.forEach(function(r,i){if(r.s===s)rows+="<div class='pl'>"+av(r)+"<div class='g'><b>"+esc(r.n)+"</b><br><small>"+esc(r.d)+"</small></div><button onclick='editRole("+i+")'>ویرایش</button></div>"});
+  h+=grp(s,rows||"<small>نقشی نیست</small>","<button onclick='newRole(\""+s+"\")'>+ نقش جدید</button>")});
+ return h}
+function newRole(s){RE={id:"r"+Date.now().toString(36),n:"",s:s,e:"👤",d:"",img:""};REI=-1;go("role")}
+function editRole(i){RE=clone(DB.bank[i]);REI=i;go("role")}
+function roleV(){
+ var r=RE;
+ return "<div class='hdr'><h1>"+(REI<0?"نقش جدید":"ویرایش نقش")+"</h1><button onclick='go(\"bank\")'>بازگشت</button></div><div class='card'><div class='row'>"+av(r)+"<div class='g'><input placeholder='نام نقش' value='"+esc(r.n)+"' oninput='RE.n=this.value'></div></div>"+
+ "<div class='wrap' style='margin:10px 0'>"+ORD.map(function(s){return "<button class='"+(r.s===s?"on":"")+"' onclick='RE.s=\""+s+"\";render()'>"+SL[s]+"</button>"}).join("")+"</div>"+
+ "<div class='row' style='margin-bottom:8px'><input class='emo' maxlength='4' value='"+esc(r.e)+"' oninput='RE.e=this.value' aria-label='ایموجی'><div class='g'><button style='width:100%' onclick='this.nextElementSibling.click()'>"+(r.img?"تغییر عکس":"عکس از گالری")+"</button><input type='file' accept='image/*' style='display:none' onchange='pic(this)'></div>"+(r.img?"<button class='x' onclick='RE.img=\"\";render()'>حذف عکس</button>":"")+"</div>"+
+ "<textarea rows='3' placeholder='توضیح نقش (اختیاری)' oninput='RE.d=this.value'>"+esc(r.d)+"</textarea></div><button class='p' onclick='saveRole()'>ذخیره نقش</button>"+(REI>=0?"<button class='x' style='width:100%;margin-top:8px' onclick='delRole()'>حذف نقش از بانک</button>":"");
+}
+function pic(inp){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();
+ rd.onload=function(){var im=new Image();im.onload=function(){var s=160,cv=document.createElement("canvas");cv.width=cv.height=s;var m=Math.min(im.width,im.height);
+  cv.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);RE.img=cv.toDataURL("image/jpeg",.8);render()};im.src=rd.result};rd.readAsDataURL(f)}
+function saveRole(){
+ if(!RE.n.trim())return alert("نام نقش را بنویس.");RE.n=RE.n.trim();
+ if(DB.bank.some(function(r,i){return r.n===RE.n&&i!==REI}))return alert("نقشی با این نام در بانک هست.");
+ if(REI<0)DB.bank.push(RE);else DB.bank[REI]=RE;save();go("bank")}
+function delRole(){
+ var id=RE.id,used=DB.sc.filter(function(s){return s.roles.indexOf(id)>=0});
+ if(!confirm(used.length?"این نقش در "+used.length+" سناریو استفاده شده و از آن‌ها هم برداشته می‌شود. حذف شود؟":"این نقش حذف شود؟"))return;
+ DB.sc.forEach(function(s){s.roles=s.roles.filter(function(x){return x!==id});Object.keys(s.counts).forEach(function(n){delete s.counts[n][id]})});
+ DB.bank.splice(REI,1);save();go("bank")}
+/* سناریو */
+function newS(){D={id:"s"+Date.now(),name:"",roles:[],counts:{}};DI=-1;EN="";askN()}
+function editS(i){D=clone(DB.sc[i]);DI=i;EN=String(ns(D)[0]||"");go("edit")}
+function addN(i){D=clone(DB.sc[i]);DI=i;askN()}
+function askN(){
+ var v=prompt("تعداد بازیکن؟ (مثلاً 12)");if(v===null)return;
+ var n=parseInt(v,10);if(!n||n<3||n>60){alert("یک عدد بین ۳ تا ۶۰ بنویس.");return}
+ if(!D.counts[n]){var low=ns(D).filter(function(x){return x<n}).pop();D.counts[n]=low?clone(D.counts[low]):{}}
+ EN=String(n);go("edit")}
+function edit(){
+ var h="<div class='hdr'><h1>"+(DI<0?"سناریوی جدید":"ویرایش سناریو")+"</h1><button onclick='go(\"home\")'>بازگشت</button></div><div class='card'><input value='"+esc(D.name)+"' oninput='D.name=this.value' placeholder='نام سناریو، مثلاً بازپرس'></div>"+
+ "<div class='wrap' style='margin-bottom:10px'>"+ns(D).map(function(n){return "<button class='"+(String(n)===EN?"on":"")+"' onclick='EN=\""+n+"\";render()'>"+n+" نفره</button>"}).join("")+"<button onclick='askN()'>+ تعداد جدید</button></div>";
+ if(EN&&D.counts[EN]){
+  var c=D.counts[EN],t=sum(c),ok=t===+EN;
+  h+="<div class='"+(ok?"ok":"bad")+"' style='margin-bottom:8px'><b>"+t+" از "+EN+(ok?" ✓":(t<+EN?" — "+(+EN-t)+" نقش کم است":" — "+(t-EN)+" نقش اضافه است"))+"</b></div>";
+  ORD.forEach(function(s){var rows="";
+   D.roles.forEach(function(id){var r=rl(id);if(!r||r.s!==s)return;
+    rows+="<div class='pl'>"+av(r)+"<b class='g'>"+esc(r.n)+"</b><button onclick='od(\""+id+"\")'>"+(D.od&&D.od[id]?"✎ توضیح":"توضیح")+"</button><div class='cnt'><button onclick='cn(\""+id+"\",-1)'>−</button><b>"+(c[id]||0)+"</b><button onclick='cn(\""+id+"\",1)'>+</button></div></div>"});
+   if(rows)h+=grp(s,rows)});
+ }
+ h+="<button style='width:100%;margin-bottom:10px' onclick='go(\"pick\")'>+ افزودن نقش از بانک</button>";
+ if(EN&&D.counts[EN])h+="<button class='x' style='width:100%' onclick='delN()'>حذف سناریوی "+EN+" نفره</button>";
+ h+="<button class='p' onclick='saveS()'>ذخیره سناریو</button>";
+ if(DI>=0)h+="<div class='row' style='margin-top:8px'><button class='g' onclick='dupS()'>کپی سناریو</button><button class='g x' onclick='delS()'>حذف کل سناریو</button></div>";
+ return h}
+function pickV(){
+ var h="<div class='hdr'><h1>انتخاب از بانک</h1><button class='on' onclick='go(\"edit\")'>تأیید</button></div><p class='m'>نقش‌هایی که در این سناریو هستند را انتخاب کن.</p>";
+ ORD.forEach(function(s){var rows="";
+  DB.bank.forEach(function(r){if(r.s!==s)return;var inn=D.roles.indexOf(r.id)>=0;
+   rows+="<div class='pl'>"+av(r)+"<b class='g'>"+esc(r.n)+"</b><button class='"+(inn?"on":"")+"' onclick='tgl(\""+r.id+"\")'>"+(inn?"✓ هست":"افزودن")+"</button></div>"});
+  h+=grp(s,rows||"<small>نقشی نیست</small>")});
+ return h}
+function tgl(id){var i=D.roles.indexOf(id);if(i>=0){D.roles.splice(i,1);Object.keys(D.counts).forEach(function(n){delete D.counts[n][id]})}else D.roles.push(id);render()}
+function od(id){var r=rl(id);D.od=D.od||{};var v=prompt("توضیح «"+r.n+"» در این سناریو (خالی بگذار تا توضیح بانک بماند):",D.od[id]||r.d);if(v===null)return;v=v.trim();if(v&&v!==r.d)D.od[id]=v;else delete D.od[id];render()}
+function cn(id,d){D.counts[EN][id]=Math.max(0,(D.counts[EN][id]||0)+d);render()}
+function delN(){if(confirm("این تعداد حذف شود؟")){delete D.counts[EN];EN=String(ns(D)[0]||"");render()}}
+function saveS(){
+ if(!D.name.trim())return alert("برای سناریو یک نام بنویس.");
+ if(!ns(D).length)return alert("حداقل یک تعداد بازیکن تعریف کن.");
+ var bad=ns(D).filter(function(n){return sum(D.counts[n])!==n});
+ if(bad.length)return alert("مجموع نقش‌ها با تعداد بازیکن نمی‌خواند: "+bad.join("، ")+" نفره");
+ D.name=D.name.trim();if(DI<0)DB.sc.push(D);else DB.sc[DI]=D;save();go("home")}
+function dupS(){var c=clone(D);c.id="s"+Date.now();c.name=c.name+" (کپی)";DB.sc.push(c);save();go("home")}
+function delS(){if(confirm("کل این سناریو حذف شود؟")){DB.sc.splice(DI,1);save();go("home")}}
+/* بازی */
+function pick(i,n){CUR=DB.sc[i];CN=String(n);NAMES=[];go("names")}
+function names(){
+ var n=+CN,c=CUR.counts[CN],h="<div class='hdr'><h1>"+esc(CUR.name)+" — "+n+" نفره</h1><button onclick='go(\"home\")'>بازگشت</button></div>";
+ ORD.forEach(function(s){var rows="",t=0;CUR.roles.forEach(function(id){var r=rl(id);if(r&&r.s===s&&c[id]){t+=c[id];rows+="<div class='pl'>"+av(r)+"<b class='g'>"+esc(r.n)+"</b><b>× "+c[id]+"</b></div>"}});
+  if(rows)h+=grp(s,rows,"<b>"+t+"</b>")});
+ h+="<h2>نام بازیکنان (اختیاری)</h2><div class='card'>";
+ for(var i=0;i<n;i++)h+="<input id='pn"+i+"' placeholder='بازیکن "+(i+1)+"' value='"+esc(NAMES[i]||"")+"' style='margin-bottom:6px'>";
+ return h+"</div><button class='p' onclick='start()'>پخش تصادفی نقش</button>"}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(){var n=+CN,nm=[];for(var i=0;i<n;i++){var e=document.getElementById("pn"+i),v=e&&e.value.trim();nm.push(v||"بازیکن "+(i+1))}NAMES=nm;deal2()}
+function deal2(){
+ var pool=[],c=CUR.counts[CN];CUR.roles.forEach(function(id){var r=rl(id);var r2=r&&clone(r);if(r2&&CUR.od&&CUR.od[id])r2.d=CUR.od[id];for(var k=0;k<(c[id]||0);k++)if(r2)pool.push(r2)});pool=shuffle(pool);
+ DEAL=NAMES.map(function(x,i){return{name:x,role:pool[i]}});IDX=0;SHOWN=false;DEAD={};SPK=-1;PH={d:1,n:false};go("deal")}
+function deal(){
+ var p=DEAL[IDX];
+ if(!p)return "<div class='card reveal'><div class='rn'>پخش نقش تمام شد</div><p class='m'>گوشی را به گرداننده بدهید.</p><button class='p' onclick='go(\"mod\")'>پنل گرداننده</button></div>";
+ var h="<p class='m'>بازیکن "+(IDX+1)+" از "+DEAL.length+"</p><div class='card reveal'><div class='name'>"+esc(p.name)+"</div>";
+ if(!SHOWN)return h+"<p class='m'>فقط خودت ببین. وقتی آماده‌ای بزن.</p><button class='p' onclick='SHOWN=true;render()'>نمایش نقش من</button></div>";
+ var col=p.role.s==="mafia"?"var(--bad)":p.role.s==="indep"?"#8a6a12":"var(--ok)";
+ var mt=p.role.s==="mafia"?"<p>هم‌تیمی‌ها: "+(function(){var o=DEAL.filter(function(x){return x!==p&&x.role.s==="mafia"}).map(function(x){return esc(x.name)});return o.length?o.join("، "):"ندارد"})()+"</p>":"";
+ return h+av(p.role,true)+"<div class='rn' style='color:"+col+"'>"+esc(p.role.n)+"</div><div>"+SL[p.role.s]+"</div><p class='m'>"+esc(p.role.d)+"</p>"+mt+"<button class='p' onclick='IDX++;SHOWN=false;render()'>فهمیدم، مخفی کن</button></div>"}
+/* زمان‌سنج و مدیریت */
+function tmFmt(){var m=Math.floor(TM.left/60),s=TM.left%60;return m+":"+(s<10?"0":"")+s}
+function paint(){var e=document.getElementById("tm");if(e){e.textContent=tmFmt();e.className="tm"+(TM.left<=10?" low":"")}}
+function alarm(){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},500)}catch(e){}}
+function tmTick(){TM.left--;if(TM.left<=0){TM.left=0;paint();tmReset(true);alarm();return}paint()}
+function tmReset(keep){clearInterval(TM.t);TM.run=false;if(!keep)TM.left=TM.dur;if(V==="mod")render()}
+function tmToggle(){if(TM.run){clearInterval(TM.t);TM.run=false}else{if(TM.left<=0)TM.left=TM.dur;TM.run=true;TM.t=setInterval(tmTick,1000)}render()}
+function tmDur(s){TM.dur=Math.max(10,s);clearInterval(TM.t);TM.run=false;TM.left=TM.dur;render()}
+function nextSpk(){var n=DEAL.length,i=SPK;for(var k=0;k<n;k++){i=(i+1)%n;if(!DEAD[i])break}
+ SPK=i;clearInterval(TM.t);TM.left=TM.dur;TM.run=true;TM.t=setInterval(tmTick,1000);render()}
+function mod(){
+ var a={mafia:0,citizen:0,indep:0};DEAL.forEach(function(p,i){if(!DEAD[i])a[p.role.s]++});
+ var w=a.mafia===0?"<div class='ok'><b>شهر برنده است</b></div>":a.mafia>=a.citizen+a.indep?"<div class='bad'><b>مافیا برنده است</b></div>":"";
+ var h="<div class='hdr'><h1>"+(PH.n?"شب":"روز")+" "+PH.d+"</h1><button onclick='PH.n?(PH.n=false,PH.d++):(PH.n=true);render()'>"+(PH.n?"شروع روز بعد":"رفتن به شب")+"</button></div>"+
+ "<div class='card'><div class='m' style='text-align:center'>"+(SPK>=0&&DEAL[SPK]?"نوبت صحبت: <b>"+esc(DEAL[SPK].name)+"</b>":"زمان‌سنج")+"</div><div id='tm' class='tm"+(TM.left<=10?" low":"")+"'>"+tmFmt()+"</div>"+
+ "<div class='row' style='margin:8px 0'><button class='g' onclick='tmDur(TM.dur-10)'>−۱۰</button><button class='g on' onclick='tmToggle()'>"+(TM.run?"توقف":"شروع")+"</button><button class='g' onclick='tmReset(false)'>ریست</button><button class='g' onclick='tmDur(TM.dur+10)'>+۱۰</button></div>"+
+ "<div class='wrap' style='margin-bottom:8px'>"+[30,45,60,90,120].map(function(s){return "<button class='"+(TM.dur===s?"on":"")+"' onclick='tmDur("+s+")'>"+s+" ثانیه</button>"}).join("")+"</div><button class='p' onclick='nextSpk()'>نفر بعدی (شروع زمان)</button></div>"+
+ "<div class='card'><b>زنده‌ها:</b> شهروند "+a.citizen+" | مافیا "+a.mafia+" | مستقل "+a.indep+w+"</div>";
+ var inn={citizen:"",mafia:"",indep:""};
+ DEAL.forEach(function(p,i){inn[p.role.s]+="<div class='pl "+(DEAD[i]?"dead":"")+(i===SPK?" spk":"")+"'>"+av(p.role)+"<div class='g'><b>"+esc(p.name)+"</b><br><small>"+(HR?"—":esc(p.role.n))+"</small></div><button onclick='SPK="+i+";render()'>نوبت</button><button onclick='DEAD["+i+"]=!DEAD["+i+"];render()'>"+(DEAD[i]?"زنده کن":"حذف")+"</button></div>"});
+ ORD.forEach(function(s){if(inn[s])h+=grp(s,inn[s])});
+ return h+"<div class='row' style='margin-bottom:8px'><button class='g' onclick='HR=!HR;render()'>"+(HR?"نمایش نقش‌ها":"پنهان کردن نقش‌ها")+"</button><button class='g' onclick='if(confirm(\"نقش‌ها دوباره پخش شود؟\"))deal2()'>پخش دوباره</button></div><button class='p' onclick='go(\"home\")'>بازگشت به سناریوها</button>"}
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
